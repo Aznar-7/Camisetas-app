@@ -1,0 +1,109 @@
+.hero-container {
+    /* Usamos una imagen de estadio genérica de fondo */
+    background-image: url('https://www.fcbarcelona.com/photo-resources/2021/09/08/366795e6-e212-4b33-bcd2-c72ea69ca056/Third-Kit-Web-Low.jpeg?width=1200&height=750');
+    background-size: cover;
+    background-position: center;
+    height: 85vh;
+    /* Ocupa casi toda la pantalla */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Capa oscura azulada encima de la foto para que se lea el texto */
+.hero-overlay {
+    background: linear-gradient(rgba(11, 39, 74, 0.8), rgba(11, 39, 74, 0.6));
+    /* Tu Azul Navy con transparencia */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    color: white;
+    max-width: 800px;
+    padding: 20px;
+    z-index: 1;
+    /* Para que esté sobre el overlay */
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.highlight {
+    color: var(--color-highlight);
+    /* Tu Turquesa */
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #ddd;
+}
+
+/* Botón Principal (Naranja) */
+.btn-primary-custom {
+    background-color: var(--color-accent);
+    color: white;
+    padding: 12px 30px;
+    font-weight: bold;
+    border-radius: 30px;
+    text-transform: uppercase;
+    margin-right: 15px;
+    transition: transform 0.2s, background-color 0.15s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* Forzar hover visible */
+.btn-primary-custom:hover {
+    background-color: #e56b15;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Botón Secundario (Borde Blanco) */
+.btn-outline-custom {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.95);
+    color: white;
+    padding: 10px 30px;
+    font-weight: bold;
+    border-radius: 30px;
+    text-transform: uppercase;
+    transition: all 0.18s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover del secundario */
+.btn-outline-custom:hover {
+    background-color: white;
+    color: var(--color-primary, #0b274a);
+}
+
+/* Si Bootstrap sigue interfiriendo, añadir !important en propiedades críticas (usar con moderación) */
+/* .hero-content .btn-primary-custom { background-color: var(--color-accent, #ff6b1a) !important; } */
+
+/* Ajustes móvil */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
