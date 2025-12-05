@@ -1,3 +1,75 @@
+/* ----- Animation base (minimal & professional) ----- */
+/* Start state: slightly down + transparent */
+.home-page .benefits-section,
+.home-page .cards-container,
+.home-page .section-title,
+.home-page .grid-products .product-card,
+.home-page .btn-ver-mas {
+  opacity: 0;
+  transform: translateY(12px) scale(0.997);
+  transition: opacity 420ms cubic-bezier(.2,.9,.2,1), transform 420ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* When mounted: become visible in flow */
+.home-page.is-mounted .benefits-section {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+.home-page.is-mounted .section-title {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+.home-page.is-mounted .cards-container {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+.home-page.is-mounted .btn-ver-mas {
+  opacity: 1;
+  transform: none;
+  transition-delay: 520ms;
+}
+
+/* Stagger for cards (first 8) — keeps it subtle */
+.home-page.is-mounted .grid-products .product-card:nth-child(1)  { opacity:1; transform:none; transition-delay:200ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(2)  { opacity:1; transform:none; transition-delay:240ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(3)  { opacity:1; transform:none; transition-delay:280ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(4)  { opacity:1; transform:none; transition-delay:320ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(5)  { opacity:1; transform:none; transition-delay:360ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(6)  { opacity:1; transform:none; transition-delay:400ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(7)  { opacity:1; transform:none; transition-delay:440ms; }
+.home-page.is-mounted .grid-products .product-card:nth-child(8)  { opacity:1; transform:none; transition-delay:480ms; }
+
+/* Subtle hover lift for cards to complement the entrance */
+.grid-products .product-card {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.grid-products .product-card:hover { transform: translateY(-6px); }
+
+/* Make benefits items appear with a tiny cascade */
+.home-page .benefit-area { opacity: 0; transform: translateY(8px); transition: opacity 380ms, transform 380ms; }
+.home-page.is-mounted .benefit-area:nth-child(1) { opacity:1; transform:none; transition-delay:140ms; }
+.home-page.is-mounted .benefit-area:nth-child(2) { opacity:1; transform:none; transition-delay:200ms; }
+.home-page.is-mounted .benefit-area:nth-child(3) { opacity:1; transform:none; transition-delay:260ms; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .benefits-section,
+  .home-page .cards-container,
+  .home-page .section-title,
+  .home-page .grid-products .product-card,
+  .home-page .btn-ver-mas,
+  .home-page .benefit-area {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+
 /* Color de fondo general de la página (Gris claro) */
 .home-page {
     background-color: var(--color-secondary);
@@ -56,8 +128,6 @@
     /* Naranja */
 }
 
-
-
 /* Tu grilla anterior (ajustada para Bootstrap container) */
 .grid-products {
   display: grid;
@@ -66,4 +136,33 @@
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
   gap: 25px; /* Espacio entre tarjetas */
   padding: 10px;
+}
+
+.btn-ver-mas {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background-color: var(--color-accent);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(11,39,74,0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s;
+    /* Centrar en el eje X de la pantalla */
+    margin-left: calc(64vw - 50%)!important;
+}
+
+.btn-ver-mas:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(255,122,26,0.14);
+}
+
+/* Mobile: evitar cálculos raros, centrar normalmente dentro del contenedor */
+@media (max-width: 576px) {
+    .btn-ver-mas {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
 }

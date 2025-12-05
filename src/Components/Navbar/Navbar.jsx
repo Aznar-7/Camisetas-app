@@ -1,7 +1,10 @@
 import './Navbar.css';
 import logoAGV from '../../assets/Logo_sin_fondo.png'
+import { useCart } from '../../Context/CartContext';
 
 export const Navbar = () => {
+    const { getTotalItems, toggleCart } = useCart();
+
     return (
         <nav className="navbar navbar-expand-lg custom-navbar sticky-top">
             <div className="container-fluid">
@@ -60,8 +63,8 @@ export const Navbar = () => {
                     {/* CARRITO Y LOGIN */}
                     <div className="d-flex align-items-center gap-3">
                         <button className="btn btn-login">Ingresar</button>
-                        <div className="cart-icon">
-                            🛒 <span className="cart-count">0</span>
+                        <div className="cart-icon" onClick={toggleCart}>
+                            🛒 <span className="cart-count">{getTotalItems()}</span>
                         </div>
                     </div>
                 </div>

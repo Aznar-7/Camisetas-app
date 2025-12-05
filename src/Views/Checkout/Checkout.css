@@ -1,0 +1,167 @@
+/* Wrapper principal */
+.checkout-wrapper {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* Columna Izquierda (Blanca) */
+.form-column {
+  min-height: 100vh;
+  box-shadow: 5px 0 15px rgba(0,0,0,0.02);
+  z-index: 10;
+  position: relative;
+}
+
+.checkout-title {
+  color: var(--color-primary);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.step-number {
+  background-color: var(--color-primary);
+  color: white;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  margin-right: 10px;
+}
+
+.section-header {
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Inputs mejorados */
+.checkout-input, .form-select {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background-color: #fff;
+}
+
+.checkout-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(11, 39, 74, 0.05);
+}
+
+/* --- TARJETAS DE SELECCIÓN DE PAGO --- */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-option-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.payment-option-card:hover {
+  border-color: #bbb;
+  background-color: #fafafa;
+}
+
+/* Estado seleccionado */
+.payment-option-card.selected {
+  border-color: var(--color-primary);
+  background-color: #f0f4f8; /* Azul muy suave */
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.payment-details-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-top: none; /* Pegado a la tarjeta de arriba si quisieras, aquí lo dejé separado */
+  margin-top: -5px; /* Pequeño ajuste visual */
+  padding: 20px;
+  border-radius: 0 0 10px 10px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botón de Pago */
+.btn-pay-now {
+  background-color: var(--color-accent);
+  color: white;
+  font-weight: 800;
+  padding: 16px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-pay-now:hover {
+  background-color: #d66415;
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* --- COLUMNA DERECHA (RESUMEN) --- */
+.summary-column {
+  background-color: #fafafa; /* Gris claro */
+}
+
+.sticky-summary {
+  position: sticky;
+  top: 30px; /* Para que baje un poco del techo al scrollear */
+}
+
+.checkout-items-scroll {
+  max-height: 40vh;
+  overflow-y: auto;
+  padding-right: 5px;
+  margin-bottom: 20px;
+}
+
+.checkout-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: white;
+  padding: 2px;
+}
+
+.text-primary-dark {
+  color: var(--color-primary);
+}
+
+/* Ajustes Responsive */
+@media (max-width: 991px) {
+  .row.g-0 {
+    flex-direction: column-reverse; /* En móvil: Resumen arriba (opcional) o abajo */
+  }
+  
+  .summary-column {
+    border-left: none !important;
+    border-bottom: 1px solid #eee;
+    padding: 30px 20px !important;
+  }
+  
+  .form-column {
+    padding: 30px 20px !important;
+  }
+
+  /* Opcional: Si quieres que en móvil el resumen esté abajo, quita flex-direction: column-reverse */
+}

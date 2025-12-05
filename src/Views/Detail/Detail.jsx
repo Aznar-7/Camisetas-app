@@ -1,14 +1,21 @@
+import './Detail.css';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom'; // Para capturar el ID de la URL
 import { products } from '../../data/products'; // Tu base de datos
-import './Detail.css';
+import swal from 'sweetalert2';
+import { useCart } from '../../Context/CartContext.jsx';
 
 export const Detail = () => {
+    // Contexto del carrito
+    const { addToCart } = useCart();
+
     const { id } = useParams(); // Captura el ID de la URL
     const [product, setProduct] = useState(null);
     const [customNumber, setCustomNumber] = useState('');
     const [customName, setCustomName] = useState('');
     const [size, setSize] = useState(null);
+
+
 
     // Efecto para buscar el producto y hacer scroll arriba al entrar
     useEffect(() => {
@@ -16,6 +23,30 @@ export const Detail = () => {
         setProduct(foundProduct);
         window.scrollTo(0, 0); // Scroll al tope de la página
     }, [id]);
+
+    const handleAddToCart = () => {
+        if (!size) return; // No agregar si no hay talle seleccionado
+
+        const itemToAdd = {
+            id: product.id,
+            team: product.team,
+            price: product.price,
+            img: product.img,
+            selectedSize: size,
+            customName: customName || null,
+            customNumber: customNumber || null
+        };
+        addToCart(itemToAdd);
+
+        //alerta visual con swal
+        swal.fire({
+            title: '¡Agregado al carrito!',
+            text: `${product.team} - Talle ${size} ha sido agregado a tu carrito.`,
+            icon: 'success',
+            confirmButtonText: 'Continuar comprando'
+        });
+
+    };
 
     if (!product) return <div className='container py-5'>Cargando producto...</div>;
 
@@ -93,7 +124,11 @@ export const Detail = () => {
                     </div>
 
                     {/* BOTÓN DE COMPRA */}
-                    <button className='btn btn-add-to-cart w-100' disabled={!size}>
+                    <button
+                        className='btn btn-add-to-cart w-100'
+                        disabled={!size}
+                        onClick={handleAddToCart}
+                    >
                         {size ? 'AGREGAR AL CARRITO' : 'SELECCIONA UN TALLE'}
                     </button>
 

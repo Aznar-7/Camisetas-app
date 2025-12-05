@@ -1,12 +1,20 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './Home.css'
 import { Hero } from '../../Components/Hero/Hero.jsx'
 import Card from '../../Components/Card/Card.jsx'
 import { products } from '../../data/products.js'
 
 export const Home = () => {
+    const [isMounted, setIsMounted] = useState(false)
+
+    useEffect(() => {
+        // pequeño delay para que la animación se sienta natural al entrar
+        const t = setTimeout(() => setIsMounted(true), 60)
+        return () => clearTimeout(t)
+    }, [])
+
     return (
-        <div className='home-page'>
+        <div className={`home-page ${isMounted ? 'is-mounted' : ''}`}>
             {/*Hero*/}
             <Hero />
 
@@ -51,8 +59,11 @@ export const Home = () => {
                         <Card key={product.id} product={product} />
                     ))}
                 </div>
+
+                <a href="#catalogo" className="btn-primary-custom btn-ver-mas">Ver Mas</a>
             </div>
 
         </div>
     )
 }
+export default Home
