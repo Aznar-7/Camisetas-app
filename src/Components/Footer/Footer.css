@@ -112,7 +112,7 @@
 }
 
 .btn-subscribe {
-    background-color: var(--color-accent);
+    background-color: var(--color-accent) !important;
     color: white;
     font-weight: bold;
     font-size: 0.9rem;

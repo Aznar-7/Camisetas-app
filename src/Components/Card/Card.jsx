@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import './Card.css'
 
 export const Card = ({ product }) => {
@@ -9,12 +10,18 @@ export const Card = ({ product }) => {
             {(!product.isRetro && product.tag) && <span className="product-badge product-badge--new">{product.tag}</span>}
 
             <div className='card-image-wrapper'>
-                <img src={product.img} alt={`Camiseta ${product.team} ${product.year}`} />
-                <button className='btn-quick-view' type="button" aria-label={`Ver detalle ${product.team}`}>Ver Detalle</button>
+                <Link to={`/product/${product.id}`} aria-label={`Ver detalle ${product.team}`}>
+                    <img src={product.img} alt={`Camiseta ${product.team} ${product.year}`} />
+                </Link>
+                <Link to={`/product/${product.id}`} className='btn-quick-view' aria-label={`Ver detalle ${product.team}`}>
+                    Ver Detalle
+                </Link>
             </div>
 
             <div className='card-details'>
-                <h3 className='team-name' title={`${product.team}`}>{product.team}</h3>
+                <h3 className='team-name' title={`${product.team}`}>
+                    <Link to={`/product/${product.id}`} className="team-link">{product.team}</Link>
+                </h3>
                 <p className='kit-info'>{product.type} {product.year}</p>
 
                 <div className='card-bottom'>
