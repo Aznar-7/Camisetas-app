@@ -120,8 +120,8 @@ export const Checkout = () => {
                   <h2 className="checkout-title">Finalizar compra</h2>
                 </div>
                 <div className="security-badges">
-                  <span className="badge rounded-pill bg-soft">Datos encriptados</span>
-                  <span className="badge rounded-pill bg-soft">Compra protegida</span>
+                  <span className="badge rounded-pill bg-soft datos-badge">Datos encriptados</span>
+                  <span className="badge rounded-pill bg-soft datos-badge">Compra protegida</span>
                 </div>
               </div>
 
@@ -298,7 +298,7 @@ export const Checkout = () => {
                   {paymentMethod === 'mp' && (
                     <div className="payment-details-box text-center fade-in">
                       <p className="mb-3">Te llevamos a Mercado Pago para que completes la transacción de forma segura.</p>
-                      <img src="https://logotipoz.com/wp-content/uploads/2021/10/versiones-logo-mercado-pago.jpg" alt="Mercado Pago" className="mp-logo" />
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Mercado_Pago.svg/2560px-Mercado_Pago.svg.png" alt="Mercado Pago" className="mp-logo" />
                       <p className="text-muted small mt-2 mb-0">Aceptamos tarjetas, saldo en cuenta y efectivo en puntos de pago.</p>
                     </div>
                   )}

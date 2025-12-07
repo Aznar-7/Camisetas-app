@@ -1,25 +1,31 @@
-import React from 'react'     
+import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Home } from '../Views/Home/Home.jsx'
 import { Detail } from '../Views/Detail/Detail.jsx'
 import { Checkout } from '../Views/Checkout/Checkout.jsx'
+import { Catalog } from '../Views/Catalog/Catalog.jsx'
 
 export default function AppRoutes() {
   return (
-      <Routes>
-        {/* Rutas de la pagina */}
-        {/* Home */}
-        <Route path='/' element={<Home />} />
-        <Route path='/home' element={<Home />} />
+    <Routes>
+      {/* Rutas de la pagina */}
+      {/* Home */}
+      <Route path='/' element={<Home />} />
+      <Route path='/home' element={<Home />} />
 
-        {/* Detalle del producto*/}
-        <Route path='/product/:id' element={<Detail />} />
+      {/* Detalle del producto*/}
+      <Route path='/product/:id' element={<Detail />} />
 
-        {/* Checkout */}
-        <Route path='/checkout' element={<Checkout />} />
+      {/* Checkout */}
+      <Route path='/checkout' element={<Checkout />} />
 
-        {/* Ruta por defecto - redirige a Home */}
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
+      {/*Catalogo vista general*/}
+      <Route path="/category/:categoryId" element={<Catalog />} />
+      <Route path="/search" element={<Catalog />} />
+
+
+      {/* Ruta por defecto - redirige a Home */}
+      <Route path="*" element={<Navigate to="/" />} />
+    </Routes>
   )
 }

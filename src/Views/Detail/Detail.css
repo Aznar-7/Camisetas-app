@@ -16,22 +16,27 @@
   margin-right: 40px;
 }
 
+/* Asegurar que la imagen no se superponga al badge */
 .detail-img {
   max-height: 500px; /* Evita que sea gigante en pantallas grandes */
   object-fit: contain;
   filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2)); /* Sombra realista a la ropa */
 }
 
+/* Badge visible arriba */
 .badge-retro-detail {
   position: absolute;
   top: 20px;
   left: 20px;
+  z-index: 60; /* asegurar que quede por encima */
+  pointer-events: auto;
   background-color: var(--color-primary);
   color: white;
   padding: 8px 15px;
   font-weight: bold;
   border-radius: 5px;
   letter-spacing: 1px;
+  box-shadow: 0 10px 24px rgba(11,39,74,0.12);
 }
 
 /* TEXTOS */

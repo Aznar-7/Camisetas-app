@@ -1,0 +1,18 @@
+.catalog-container {
+  min-height: 80vh;
+}
+
+.catalog-title {
+  color: var(--color-primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  border-left: 5px solid var(--color-accent); /* Línea naranja a la izquierda */
+  padding-left: 15px;
+}
+
+/* Reutilizamos la grilla del Home, pero si quieres asegurarte: */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}

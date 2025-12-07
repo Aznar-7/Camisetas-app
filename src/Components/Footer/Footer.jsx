@@ -1,6 +1,7 @@
 import React from 'react'
 import './Footer.css'
 import logoAGV from '../../assets/Logo_sin_fondo.png'
+import { Link } from 'react-router-dom';
 
 export const Footer = () => {
     return (
@@ -26,10 +27,10 @@ export const Footer = () => {
                     <div className="col-lg-2 col-md-3 col-6 mb-4">
                         <h5 className='footer-title'>Tienda</h5>
                         <ul className='List-unstyled'>
-                            <li><a href="#">Ligas Europeas</a></li>
-                            <li><a href="#">Selecciones</a></li>
-                            <li><a href="#">Retro <span className="badge-mini">HOT</span></a></li>
-                            <li><a href="#">Niños</a></li>
+                            <li><Link to="/category/ligas-europeas">Ligas Europeas</Link></li>
+                            <li><Link to="/category/selecciones">Selecciones</Link></li>
+                            <li><Link to="/category/retro">Retro <span className="badge-mini">HOT</span></Link></li>
+                            <li><Link to="/category/ninos">Niños</Link></li>
                         </ul>
                     </div>
 
