@@ -1,7 +1,7 @@
 import './Navbar.css';
 import logoAGV from '../../assets/Logo_sin_fondo.png'
 import { useCart } from '../../Context/CartContext';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
 export const Navbar = () => {
@@ -28,10 +28,10 @@ return (
     <nav className="navbar navbar-expand-lg custom-navbar sticky-top">
         <div className="container-fluid">
             {/* LOGO O NOMBRE DE LA MARCA */}
-            <a className="navbar-brand brand-text" href="/">
+            <Link className="navbar-brand brand-text" to="/">
                 <img src={logoAGV} alt="Logo AGV" className='navbar-logo' />
                 Camisetas<span className="dot">.</span>AGV
-            </a>
+            </Link>
 
             {/* BOTÓN HAMBURGUESA (Móvil) */}
             <button
@@ -47,19 +47,21 @@ return (
             <div className="collapse navbar-collapse" id="navbarNav">
                 <ul className="navbar-nav mx-auto"> {/* mx-auto centra los items */}
                     <li className="nav-item">
-                        <Link className="nav-link active" to="/">Inicio</Link>
+                        <NavLink end className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/">Inicio</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/category/ligas-europeas">Ligas Europeas</Link>
+                        <NavLink className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/category/ligas-europeas">Ligas Europeas</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/category/liga-argentina">Liga Argentina</Link>
+                        <NavLink className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/category/liga-argentina">Liga Argentina</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/category/selecciones">Selecciones</Link>
+                        <NavLink className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/category/selecciones">Selecciones</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link retro-link" to="/category/retro">Retro <span className="badge-new">HOT</span></Link>
+                        <NavLink className={({isActive}) => isActive ? 'nav-link active retro-link' : 'nav-link retro-link'} to="/category/retro">
+                          Retro <span className="badge-new">HOT</span>
+                        </NavLink>
                     </li>
                 </ul>
 

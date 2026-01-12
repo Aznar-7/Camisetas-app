@@ -1,18 +1,65 @@
 .catalog-container {
   min-height: 80vh;
+  padding: 28px 20px;
+}
+
+.catalog-page {
+  min-height: 100vh;
+  background-color: #fff;
 }
 
 .catalog-title {
   color: var(--color-primary);
   font-weight: 800;
   text-transform: uppercase;
-  border-left: 5px solid var(--color-accent); /* Línea naranja a la izquierda */
-  padding-left: 15px;
 }
 
-/* Reutilizamos la grilla del Home, pero si quieres asegurarte: */
+/* --- SIDEBAR DE FILTROS --- */
+.filter-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--color-primary);
+}
+
+.filter-list {
+  max-height: 300px; /* Si hay muchas ligas, scrollean */
+  overflow-y: auto;
+}
+
+/* Scrollbar fina para la lista de filtros */
+.filter-list::-webkit-scrollbar {
+  width: 5px;
+}
+.filter-list::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 4px;
+}
+
+.form-check-label {
+  font-size: 0.95rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Inputs de precio */
+.filter-group input[type="number"] {
+  -moz-appearance: textfield;
+}
+.filter-group input::-webkit-outer-spin-button,
+.filter-group input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* --- AJUSTES DE GRILLA --- */
 .grid-products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Un poco más chicos para que entren más */
+  gap: 20px;
 }
