@@ -5,6 +5,7 @@ import { Detail } from '../Views/Detail/Detail.jsx'
 import { Checkout } from '../Views/Checkout/Checkout.jsx'
 import { Catalog } from '../Views/Catalog/Catalog.jsx'
 import { Tracking } from '../Views/Tracking/Tracking.jsx'
+import { NotFound } from '../Views/NotFound/NotFound.jsx'
 
 export default function AppRoutes() {
   return (
@@ -28,7 +29,7 @@ export default function AppRoutes() {
       <Route path="/tracking" element={<Tracking />} />
 
       {/* Ruta por defecto - redirige a Home */}
-      <Route path="*" element={<Navigate to="/" />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
