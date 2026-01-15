@@ -1,17 +1,56 @@
-:root {
-  /* Paleta definida por el usuario */
-  --color-primary: #0B274A;       /* Azul Navy */
-  --color-secondary: #F5F7FA;     /* Gris claro fondos */
-  --color-text: #1F2933;          /* Texto oscuro */
-  --color-accent: #FF7A1A;        /* Naranja botones */
-  --color-highlight: #1EAE98;     /* Turquesa detalles */
+@import "tailwindcss";
+
+/* Registro de variables para el motor de Tailwind v4 */
+@theme {
+  --color-primary: #0B274A;
+  --color-secondary: #F5F7FA;
+  --color-accent: #FF7A1A;
+  --color-text: #1F2933;
+  --color-highlight: #1EAE98;
   
-  /* Fuente base (opcional, se ve bien con Bootstrap) */
-  --font-main: system-ui, -apple-system, sans-serif;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 20px rgba(255, 122, 26, 0.3);
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-body {
-  background-color: var(--color-secondary);
-  color: var(--color-text);
-  font-family: var(--font-main);
+@layer base {
+  * {
+    /* Mejora la nitidez de las letras y previene saltos de imagen */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-secondary text-text;
+    /* Evita que las animaciones "tiemblen" en monitores de alta frecuencia */
+    backface-visibility: hidden;
+  }
+
+  /* Barra de desplazamiento elegante */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0B274A;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF7A1A;
+  }
+}
+
+/* Clases de utilidad personalizadas para rendimiento */
+.gpu-render {
+  transform: translateZ(0);
+  will-change: transform, opacity;
 }
