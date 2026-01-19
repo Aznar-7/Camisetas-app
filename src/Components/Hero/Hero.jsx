@@ -2,12 +2,18 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from "motion/react"
 
 // Imágenes de alta calidad para el slider
+import stadium from '../../assets/stadium.png'
+import talleres from '../../assets/talleres.jpg'
+import realMadrid from '../../assets/realMadrid.jpg'
+import leomessi from '../../assets/leomessi.jpg'
+import argentinaQatar from '../../assets/argentinaQatar.jpg'
+
 const heroImages = [
-    "https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?q=80&w=2223&auto=format&fit=crop", 
-    "https://eldiario.com/wp-content/uploads/2024/06/6e57a505d142f2a1e50283e3c40e479264621a60.jpg",
-    "https://img.planetafobal.com/2023/03/talleres-camiseta-titular-givova-2023-za.jpg",
-    "https://i0.wp.com/www.argensend.com/wp-content/uploads/2022/07/JAOBNYKKM5FHVNNSLKJ2ENHVWI.webp?fit=1440%2C810&ssl=1",
-    "https://media.tycsports.com/files/2024/11/15/787218/nueva-camiseta-seleccion-argentina_862x485.webp",
+    stadium, 
+    realMadrid,
+    talleres,
+    argentinaQatar,
+    leomessi,
 ];
 
 export const Hero = () => {
